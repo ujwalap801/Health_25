@@ -1,43 +1,3 @@
-// export default function Hero() {
-//   return (
-//     <section className="min-h-screen flex items-center justify-center ">
-//       <div className="max-w-3xl mx-auto text-center px-6">
-//         <div className="inline-block mb-6 px-4 py-2 rounded-full bg-blue-50 text-blue-700 font-medium border border-blue-200">
-//           Launching Soon!
-//         </div>
-
-//         <h1 className="text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6">
-//           Health Is&nbsp;
-//           <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-//             Your Own
-//           </span>
-//         </h1>
-
-//         <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-//           Your personal space for real, reliable health guidance built with
-//           certified experts and thoughtful AI.
-//         </p>
-
-//         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-//           <a
-//             href="#waitlist"
-//             className="px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all"
-//           >
-//             Join Waitlist
-//           </a>
-
-//           <a
-//             href="#features"
-//             className="px-8 py-4 rounded-xl border border-gray-300 font-medium hover:bg-gray-100 transition-all"
-//           >
-//             Explore Features
-//           </a>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
 export default function Hero() {
   return (
     <section
@@ -47,7 +7,12 @@ export default function Hero() {
       <div className="max-w-4xl mx-auto text-center px-6 relative z-10">
         {/* Badge with subtle hover effect */}
         <div className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full bg-white shadow-sm border border-blue-100 backdrop-blur-sm">
-          <span className="w-2 h-2 animate-ping rounded-full bg-green-700"></span>
+          {/* <span className="w-2 h-2 size-3 animate-ping rounded-full bg-green-700 "></span> */}
+
+          <span className="relative flex size-3">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"></span>
+            <span className="relative inline-flex size-3 rounded-full bg-sky-500"></span>
+          </span>
           <span className="text-sm font-semibold text-blue-700 tracking-wide">
             &nbsp;Launching Soon
           </span>
@@ -56,7 +21,8 @@ export default function Hero() {
         {/* Main heading with enhanced typography */}
         <h1 className="text-6xl md:text-8xl font-black leading-none tracking-tight mb-8">
           <span className="text-slate-600 mb-2">Health Is&nbsp;</span>
-          <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
+          <br></br>
+          <span className="bg-linear-to-r from-blue-600 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
             Your Own
           </span>
         </h1>

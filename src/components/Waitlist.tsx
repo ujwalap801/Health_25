@@ -213,6 +213,7 @@ import { useForm } from "react-hook-form";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
+import { CountingNumber } from "./ui/shadcn-io/counting-number";
 
 interface FormValues {
   name: string;
@@ -324,6 +325,11 @@ export default function Waitlist() {
     <section id="waitlist" className="py-12">
       <div className="max-w-xl mx-auto px-6">
         <div className="p-10 rounded-3xl bg-white border border-gray-200 shadow-sm">
+
+
+
+
+
           <div className="text-center mb-8">
             <h2 className="text-4xl font-black mb-4">Join the Waitlist</h2>
             <p className="text-gray-600 text-lg">

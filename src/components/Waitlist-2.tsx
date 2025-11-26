@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, type RegisterOptions } from "react-hook-form";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ interface FieldProps {
   id: keyof FormValues;
   placeholder: string;
   register: ReturnType<typeof useForm<FormValues>>["register"];
+  rules?: RegisterOptions<FormValues>;
   required?: boolean;
   error?: string;
 }
@@ -23,7 +24,8 @@ function Field({
   id,
   placeholder,
   register,
-  required,
+  // required,
+  rules,
   error,
 }: FieldProps) {
   return (
@@ -38,12 +40,12 @@ function Field({
       <input
         id={id}
         placeholder={placeholder}
-        {...register(id, { required })}
+        {...register(id, rules)}
+
         className={`w-full px-4 py-2.5 border rounded-xl bg-white outline-none transition-all duration-200
-          ${
-            error
-              ? "border-red-300 focus:ring-2 focus:ring-red-400 focus:border-red-400"
-              : "border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:border-gray-300"
+          ${error
+            ? "border-red-300 focus:ring-2 focus:ring-red-400 focus:border-red-400"
+            : "border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:border-gray-300"
           }
         `}
       />
@@ -57,35 +59,76 @@ export default function Waitlist() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<FormValues>();
 
-  //FormSubmit Integration
-  const onSubmit = async (data: FormValues) => {
-    const formData = new FormData();
-    formData.append("name", data.name);
-    formData.append("email", data.email);
-    formData.append("question", data.question || "");
 
-    // FormSubmit hidden configs
-    formData.append("_subject", "New Waitlist Signup!");
-    formData.append("_captcha", "false");
-    // Optional: redirect after successful submission
-    // formData.append("_next", "https://your-redirect-url.com/success");
+  const onSubmit = async (data: FormValues) => {
+    // Show a loading toast while submitting
+    const toastId = toast.loading("Just a moment, we’re getting things ready . . .", {
+      icon: (
+
+
+        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+
+
+      ),
+    });
+
 
     try {
-      await fetch("https://formsubmit.co/YOUR_EMAIL", {
-        method: "POST",
-        body: formData,
+      const formBody = new URLSearchParams({
+        name: data.name,
+        email: data.email,
+        question: data.question || "",
       });
-      console.log(formData);
+
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbwuYCb1v8_ajhIZe4f0ju4NgBp1wApQPlHVNgo18N-Q5wTTg6uBu1-IzU3QhZisuIN7/exec",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formBody.toString(),
+        }
+      );
+
+      // Remove the loading toast
+      toast.dismiss(toastId);
+
+      // Trigger confetti
       handleClick();
+
+      // Show success toast
       toast.success("You have been added to the waitlist!");
+
+      // Reset form fields
+      reset({
+        name: "",
+        email: "",
+        question: "",
+      });
+
+      // Optional: focus first input
+      document.getElementById("name")?.focus();
     } catch (err) {
-      console.log(err);
-      toast.error("There has been a problem, Please try again.");
+      console.error(err);
+
+      // Remove the loading toast
+      toast.dismiss(toastId);
+
+      toast.error("There has been a problem, please try again.");
     }
+
+
+
+
   };
+
+
+
 
   const handleClick = () => {
     const end = Date.now() + 3 * 1000;
@@ -116,7 +159,7 @@ export default function Waitlist() {
   return (
     <section
       id="waitlist"
-      className="py-20 bg-gradient-to-b from-white via-blue-50/30 to-white relative overflow-hidden"
+      className="py-30 bg-linear-to-b from-white via-blue-50/30 to-white relative overflow-hidden"
     >
       {/* Subtle decorative blob */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
@@ -127,25 +170,42 @@ export default function Waitlist() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 mb-3">
               <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
               <span className="text-xs font-semibold text-blue-700">
-                Limited Spots
+                Limited spots
+
+
               </span>
             </div>
 
-            <h2 className="text-3xl font-black mb-2 bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+
+
+
+            <h2 className="text-3xl font-black mb-2 bg-linear-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
               Join the Waitlist
             </h2>
             <p className="text-gray-600 text-sm">
               Be among the first to experience HealthIYO.
+
             </p>
           </div>
 
           <div className="space-y-4">
+
+
             <Field
               label="Full Name"
               id="name"
               placeholder="Enter your name"
+              // register={register}
+
               register={register}
-              required={true}
+              rules={{
+                required: "Name is required",
+                minLength: {
+                  value: 3,
+                  message: "Name must be at least 3 characters",
+                },
+              }}
+              // required={true}
               error={errors.name?.message}
             />
 
@@ -154,7 +214,14 @@ export default function Waitlist() {
               id="email"
               placeholder="your@email.com"
               register={register}
-              required={true}
+
+              rules={{
+                required: "Email is required",
+                validate: (value) =>
+                  value?.endsWith("@gmail.com") ||
+                  "Email must be a valid @gmail.com address",
+              }}
+              // required={true}
               error={errors.email?.message}
             />
 
@@ -163,16 +230,24 @@ export default function Waitlist() {
               id="question"
               placeholder="Type here..."
               register={register}
-              required={false}
+              rules={{}}
+              // required={false}
               error={undefined}
             />
 
             <InteractiveHoverButton
               onClick={handleSubmit(onSubmit)}
-              className="w-full py-3 rounded-xl font-semibold text-center shadow-cyan-300 shadow-md"
+              // className="w-full py-3 rounded-xl font-semibold text-center shadow-cyan-300 shadow-md"
+
+              className="w-full py-3 rounded-xl font-semibold text-center shadow-cyan-300 shadow-md 
+             flex items-center justify-center gap-2"
             >
               Join Now
             </InteractiveHoverButton>
+
+
+
+
           </div>
 
           <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mt-4">

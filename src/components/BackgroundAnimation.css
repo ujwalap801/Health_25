@@ -1,0 +1,131 @@
+/* 
+        @keyframes flow {
+          0% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: 800;
+          }
+        }
+
+        @keyframes ping-slow {
+          0%,
+          100% {
+            transform: scale(1);
+            opacity: 0.6;
+          }
+          50% {
+            transform: scale(2);
+            opacity: 0;
+          }
+        }
+
+        .animate-flow {
+          stroke-dasharray: 300;
+          animation: flow 20s linear infinite;
+        }
+
+        .animate-flow-delayed {
+          stroke-dasharray: 300;
+          animation: flow 25s linear infinite;
+          animation-delay: 2s;
+        }
+
+        .animate-flow-slow {
+          stroke-dasharray: 300;
+          animation: flow 30s linear infinite;
+          animation-delay: 4s;
+        }
+
+        .animate-ping-slow {
+          animation: ping-slow 4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .animation-delay-1500 {
+          animation-delay: 1.5s;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-3500 {
+          animation-delay: 3.5s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+        .animation-delay-5500 {
+          animation-delay: 5.5s;
+        }
+ 
+ */
+
+
+
+
+        @keyframes flow {
+          0%, 100% { stroke-dashoffset: 0; }
+          50% { stroke-dashoffset: 100; }
+        }
+
+        @keyframes flow-delayed {
+          0%, 100% { stroke-dashoffset: 0; }
+          50% { stroke-dashoffset: -100; }
+        }
+
+        @keyframes flow-slow {
+          0%, 100% { stroke-dashoffset: 0; }
+          50% { stroke-dashoffset: 50; }
+        }
+
+        @keyframes ping-slow {
+          0%, 100% { 
+            transform: scale(1);
+            opacity: 0.6;
+          }
+          50% { 
+            transform: scale(2);
+            opacity: 0;
+          }
+        }
+
+        .animate-flow {
+          stroke-dasharray: 100;
+          animation: flow 8s ease-in-out infinite;
+        }
+
+        .animate-flow-delayed {
+          stroke-dasharray: 100;
+          animation: flow-delayed 10s ease-in-out infinite;
+          animation-delay: 1s;
+        }
+
+        .animate-flow-slow {
+          stroke-dasharray: 100;
+          animation: flow-slow 12s ease-in-out infinite;
+          animation-delay: 0.5s;
+        }
+
+        .animate-ping-slow {
+          animation: ping-slow 4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .animation-delay-1500 {
+          animation-delay: 1.5s;
+        }
+
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+
+        .animation-delay-3500 {
+          animation-delay: 3.5s;
+        }
+
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+
+        .animation-delay-5500 {
+          animation-delay: 5.5s;
+        }
+   
